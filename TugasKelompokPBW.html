@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Data Mahasiswa</title>
+
+    <style>
+        /* ================== BODY ================== */
+        body {
+            font-family: Arial, sans-serif; /* Mengatur jenis font seluruh halaman */
+            margin: 20px;                   /* Memberi jarak antara konten dan tepi layar */
+            background: #f3eef1;            /* Memberi warna latar belakang merah muda */
+        }
+
+        h2 {
+            text-align: center;             /* Mengatur judul agar berada di tengah */
+        }
+
+        /* ================== FORM ================== */
+        form {
+            background: white;              /* Warna latar kotak form putih */
+            padding: 20px;                  /* Jarak isi form ke tepi kotak form */
+            border-radius: 10px;            /* Membuat sudut kotak melengkung */
+            margin-bottom: 20px;            /* Jarak bawah form ke tabel */
+            max-width: 600px;               /* Lebar maksimal form agar tidak terlalu lebar di PC */
+            margin-left: auto;              /* Mengetengahkan kotak form (kiri) */
+            margin-right: auto;             /* Mengetengahkan kotak form (kanan) */
+        }
+
+        label {
+            font-weight: bold;              /* Membuat teks label menjadi tebal */
+            display: block;                 /* Memaksa label berada di baris baru */
+            margin-top: 10px;               /* Jarak atas antar label */
+        }
+
+        /* Input Teks, Password, Select, dan Textarea */
+        input[type="text"], 
+        input[type="password"], 
+        textarea, 
+        select {
+            width: 100%;                    /* Lebar kotak input memenuhi 100% area form */
+            padding: 8px;                   /* Memberi ruang di dalam kotak input agar teks tidak sesak */
+            margin: 5px 0 15px;             /* Jarak luar kotak (atas, samping, bawah) */
+            box-sizing: border-box;         /* Padding tidak akan menambah lebar total kotak */
+            border: 1px solid #ccc;         /* Memberi garis pinggir tipis warna abu-abu */
+            border-radius: 4px;             /* Sudut kotak input sedikit melengkung */
+        }
+
+        /* ================== RADIO BUTTON (PERBAIKAN UTAMA) ================== */
+        /* Menghilangkan width 100% agar bulatan radio tidak menjadi gepeng atau rusak */
+        input[type="radio"] {
+            width: auto;                    /* Ukuran bulatan mengikuti aslinya */
+            margin: 0;                      /* Menghapus jarak bawaan agar lebih rapi */
+            cursor: pointer;                /* Mengubah kursor jadi tangan saat diarahkan ke bulatan */
+        }
+
+        .radio-group {
+            display: flex;                  /* Menggunakan Flexbox agar pilihan berjejer ke samping */
+            align-items: center;            /* Menyejajarkan bulatan dan teks secara vertikal (tengah) */
+            gap: 20px;                      /* Memberi jarak antara pilihan 'Pria' dan 'Wanita' */
+            margin: 10px 0 20px;            /* Memberi ruang di atas dan bawah area jenis kelamin */
+        }
+
+        .radio-item {
+            display: flex;                  /* Menyejajarkan bulatan dan teks di dalam satu pilihan */
+            align-items: center;            /* Pusatkan secara vertikal */
+            gap: 8px;                       /* Jarak antara bulatan radio dengan tulisan teksnya */
+            cursor: pointer;                /* Agar area teks juga bisa diklik */
+            font-weight: normal;            /* Teks pilihan (Pria/Wanita) tidak tebal */
+        }
+
+        /* ================== TANGGAL ================== */
+        .ttl {
+            display: flex;                  /* Menyejajarkan dropdown tgl, bln, thn ke samping */
+            gap: 10px;                      /* Jarak antar kotak dropdown */
+        }
+
+        /* ================== BUTTON ================== */
+        button {
+            padding: 10px 15px;             /* Ukuran tombol */
+            border: none;                   /* Menghapus garis pinggir tombol */
+            border-radius: 5px;             /* Sudut tombol melengkung */
+            color: white;                   /* Warna teks tombol putih */
+            cursor: pointer;                /* Kursor menjadi tangan saat menyentuh tombol */
+            font-weight: bold;              /* Teks tombol tebal */
+        }
+
+        .submit { background: green; }      /* Warna latar tombol submit hijau */
+        .reset { background: red; }         /* Warna latar tombol reset merah */
+
+        .icon-btn {
+            border: none;                   /* Tombol di tabel tanpa garis */
+            background: none;               /* Tombol di tabel tanpa warna latar */
+            cursor: pointer;                /* Kursor tangan */
+            font-size: 18px;                /* Ukuran emoji */
+        }
+
+        .edit { color: blue; }              /* Warna icon edit biru */
+        .hapus { color: red; }              /* Warna icon hapus merah */
+
+        /* ================== TABEL ================== */
+        table {
+            width: 100%;                    /* Lebar tabel memenuhi layar */
+            border-collapse: collapse;      /* Menyatukan garis-garis tabel agar tipis */
+            background: white;              /* Latar belakang tabel putih */
+            margin-top: 20px;               /* Jarak tabel dengan form di atasnya */
+        }
+
+        th, td {
+            border: 1px solid #ccc;         /* Garis antar sel tabel */
+            padding: 10px;                  /* Ruang di dalam sel tabel agar teks tidak nempel */
+            text-align: center;             /* Teks tabel rata tengah */
+        }
+
+        th {
+            background: #ff5ebc;            /* Warna latar judul tabel merah muda gelap */
+            color: white;                   /* Warna teks judul tabel putih */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Form Data Mahasiswa</h2>
+
+    <!-- ================== FORM INPUT ================== -->
+    <form id="formMahasiswa">
+        <label>NIM</label>
+        <input type="text" id="nim" required>
+
+        <label>Nama</label>
+        <input type="text" id="nama" required>
+
+        <label>Alamat</label>
+        <textarea id="alamat"></textarea>
+
+        <label>Jenis Kelamin</label>
+        <div class="radio-group">
+            <!-- Setiap pilihan dibungkus label dengan class radio-item agar rapi -->
+            <label class="radio-item">
+                <input type="radio" name="jk" value="Pria" required> Pria
+            </label>
+            <label class="radio-item">
+                <input type="radio" name="jk" value="Wanita"> Wanita
+            </label>
+        </div>
+
+        <label>Tanggal Lahir</label>
+        <div class="ttl">
+            <select id="tanggal"></select> <!-- Diisi angka 1-31 oleh JavaScript -->
+            <select id="bulan">
+                <option>Januari</option>
+                <option>Februari</option>
+                <option>Maret</option>
+                <option>April</option>
+                <option>Mei</option>
+                <option>Juni</option>
+                <option>Juli</option>
+                <option>Agustus</option>
+                <option>September</option>
+                <option>Oktober</option>
+                <option>November</option>
+                <option>Desember</option>
+            </select>
+            <select id="tahun"></select> <!-- Diisi tahun 1990-2026 oleh JavaScript -->
+        </div>
+
+        <label>Password</label>
+        <input type="password" id="password" required>
+
+        <button type="submit" class="submit">Submit</button>
+        <button type="reset" class="reset">Reset</button>
+    </form>
+
+    <h2>Data Mahasiswa</h2>
+
+    <!-- ================== TABEL OUTPUT ================== -->
+    <table>
+        <thead>
+            <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Alamat</th>
+                <th>JK</th>
+                <th>Tanggal Lahir</th>
+                <th>Password</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody> <!-- Tempat data akan muncul otomatis -->
+    </table>
+
+    <!-- ================== JAVASCRIPT ================== -->
+    <script>
+        // Mengambil elemen-elemen dari HTML ke dalam variabel JavaScript
+        const form = document.getElementById("formMahasiswa");
+        const tableBody = document.getElementById("tableBody");
+        const nim = document.getElementById("nim");
+        const nama = document.getElementById("nama");
+        const alamat = document.getElementById("alamat");
+        const tanggal = document.getElementById("tanggal");
+        const bulan = document.getElementById("bulan");
+        const tahun = document.getElementById("tahun");
+        const passwordInput = document.getElementById("password");
+
+        let editIndex = -1; // Penanda: -1 berarti tambah data baru, jika angkanya positif berarti sedang mengedit data ke-x
+
+        // MENGISI DROP-DOWN TANGGAL (1 sampai 31)
+        for(let i = 1; i <= 31; i++){
+            tanggal.innerHTML += `<option>${i}</option>`;
+        }
+
+        // MENGISI DROP-DOWN TAHUN (1990 sampai 2026)
+        for(let i = 1990; i <= 2026; i++){
+            tahun.innerHTML += `<option>${i}</option>`;
+        }
+
+        tampilkanData(); // Panggil fungsi ini agar data lama muncul saat halaman dibuka
+
+        // PROSES SAAT TOMBOL SUBMIT DIKLIK
+        form.addEventListener("submit", function(e){
+            e.preventDefault(); // Menghentikan halaman agar tidak reload saat disubmit
+
+            // Ambil data yang sudah ada di memori browser (LocalStorage)
+            let data = JSON.parse(localStorage.getItem("mahasiswa")) || [];
+            const jkChecked = document.querySelector('input[name="jk"]:checked');
+
+            // Masukkan inputan user ke dalam sebuah Objek
+            let mahasiswa = {
+                nim: nim.value,
+                nama: nama.value,
+                alamat: alamat.value,
+                jk: jkChecked ? jkChecked.value : "-", // Cek apakah radio sudah diklik
+                ttl: `${tanggal.value} ${bulan.value} ${tahun.value}`, // Gabungkan tgl+bln+thn
+                password: "*".repeat(passwordInput.value.length) // Sembunyikan password dengan simbol bintang
+            };
+
+            if(editIndex === -1){
+                data.push(mahasiswa); // Jika mode tambah, masukkan ke array data
+            } else {
+                data[editIndex] = mahasiswa; // Jika mode edit, ganti data lama di urutan tersebut
+                editIndex = -1; // Reset kembali ke mode tambah
+            }
+
+            // Simpan array data yang sudah diperbarui ke memori browser
+            localStorage.setItem("mahasiswa", JSON.stringify(data));
+            tampilkanData(); // Refresh isi tabel
+            form.reset();    // Kosongkan kembali form inputan
+        });
+
+        // FUNGSI UNTUK MENAMPILKAN DATA KE DALAM TABEL
+        function tampilkanData(){
+            tableBody.innerHTML = ""; // Bersihkan tabel terlebih dahulu
+            let data = JSON.parse(localStorage.getItem("mahasiswa")) || [];
+
+            // Gambar baris tabel berdasarkan jumlah data yang tersimpan
+            data.forEach((item, index) => {
+                tableBody.innerHTML += `
+                <tr>
+                    <td>${item.nim}</td>
+                    <td>${item.nama}</td>
+                    <td>${item.alamat}</td>
+                    <td>${item.jk}</td>
+                    <td>${item.ttl}</td>
+                    <td>${item.password}</td>
+                    <td>
+                        <!-- Tombol dengan fungsi edit dan hapus berdasarkan nomor urut (index) -->
+                        <button class="icon-btn edit" onclick="editData(${index})">✏️</button>
+                        <button class="icon-btn hapus" onclick="hapusData(${index})">🗑️</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        // FUNGSI UNTUK MENGHAPUS DATA
+        window.hapusData = function(index){
+            let data = JSON.parse(localStorage.getItem("mahasiswa")) || [];
+            data.splice(index, 1); // Buang 1 data pada urutan index yang dipilih
+            localStorage.setItem("mahasiswa", JSON.stringify(data)); // Simpan perubahan
+            tampilkanData(); // Refresh tabel
+        }
+
+        // FUNGSI UNTUK MENGAMBIL DATA LAMA KE DALAM FORM (EDIT)
+        window.editData = function(index){
+            let data = JSON.parse(localStorage.getItem("mahasiswa")) || [];
+            let item = data[index]; // Ambil data spesifik berdasarkan nomor urut
+
+            // Masukkan kembali data dari memori ke kotak input form
+            nim.value = item.nim;
+            nama.value = item.nama;
+            alamat.value = item.alamat;
+
+            // Centang radio button sesuai data lama
+            document.querySelectorAll('input[name="jk"]').forEach(r => {
+                r.checked = (r.value === item.jk);
+            });
+
+            // Memecah kembali teks TTL untuk dimasukkan ke pilihan dropdown
+            const parts = item.ttl.split(" ");
+            if(parts.length === 3) {
+                tanggal.value = parts[0];
+                bulan.value = parts[1];
+                tahun.value = parts[2];
+            }
+
+            editIndex = index; // Tandai bahwa sekarang kita dalam mode EDIT
+            window.scrollTo(0, 0); // Scroll halaman ke atas agar user sadar form sudah terisi
+        }
+    </script>
+</body>
+</html>
